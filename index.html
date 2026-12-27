@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Velorix — IDE &amp; Agente de Código Local-First</title>
+    <link rel="icon" type="image/png" href="logo.png" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="nav">
+      <div class="nav-inner">
+        <a href="#top" class="brand">
+          <img src="logo.png" alt="Velorix" />
+          <span>VELORIX</span>
+        </a>
+        <nav class="nav-links">
+          <a href="#tour">Tour Visual</a>
+          <a href="#vs-ollama">vs. Ollama</a>
+          <a href="#capacidades">Capacidades</a>
+          <a href="#arquitectura">Arquitectura</a>
+          <a href="#inicio" class="btn-nav">Descargar / Empezar</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-badge">Rust + Tauri v2 · Motor Nativo GGUF · 100% Local-First</div>
+        <h1>Tu IDE Agéntico Local, Rápido y Transaccional</h1>
+        <p class="hero-sub">
+          <strong>Velorix</strong> combina un editor multi-pestaña con cliente <strong>LSP real</strong>,
+          <strong>Repo Map AST</strong> automático y ejecución de modelos <code>.gguf</code> en su propio
+          motor nativo (<code>llama-server</code>) con Flash Attention, KV Cache cuantizado, memoria SQLite
+          FTS5 + embeddings híbridos y respaldo Git automático.
+        </p>
+        <div class="hero-actions">
+          <a href="https://github.com/EdwinAbreu47/Velorix-Releases/releases/latest/download/Velorix_0.1.0_x64-setup.exe" class="btn-primary">Descargar para Windows (.exe)</a>
+          <a href="#vs-ollama" class="btn-secondary">Por qué Motor Nativo vs. Ollama</a>
+        </div>
+
+        <div class="hero-metrics">
+          <div class="metric-card">
+            <strong>Motor Nativo GGUF</strong>
+            <span><code>llama-server</code> integrado en 1 clic (cero Ollama) con Flash Attention y KV q8_0</span>
+          </div>
+          <div class="metric-card">
+            <strong>Editor + LSP Real</strong>
+            <span>Multi-pestaña, syntax highlighting, diagnósticos en vivo, <code>F12</code> y Hover</span>
+          </div>
+          <div class="metric-card">
+            <strong>Agente por Micro-Tareas</strong>
+            <span><code>/plan</code> estilo Antigravity, progreso en vivo y Repo Map <code>tree-sitter</code></span>
+          </div>
+          <div class="metric-card">
+            <strong>Guardia &amp; Time-Travel</strong>
+            <span>Bloqueo de comandos destructivos incluso en <code>Auto</code> y Rollback Git en 1 clic</span>
+          </div>
+        </div>
+
+        <div class="hero-stage">
+          <div class="hero-device" id="hero-device">
+            <img src="assets/ide-workspace.png" alt="Velorix IDE Workspace" />
+            <span class="parallax-float-pill" data-float-speed="1.3">100% Local · Motor Nativo GGUF</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="tour" class="section">
+        <div class="section-head">
+          <h2>Velorix en Acción (Tour Visual)</h2>
+          <p>Interfaz ligera en Rust + Tauri v2 diseñada para trabajar con proyectos reales sin fricción.</p>
+        </div>
+        <div class="parallax-showcase">
+          <div class="parallax-row">
+            <div class="parallax-media" data-apple-media>
+              <img class="parallax-img" src="assets/ide-workspace.png" alt="Espacio de trabajo principal de Velorix con chat, plan de implementación y telemetría" />
+              <span class="parallax-float-pill" data-float-speed="1.4">Chat + Plan + LSP + PTY</span>
+            </div>
+            <div class="parallax-copy" data-apple-copy>
+              <span class="tag">01 · Espacio de Trabajo Unificado</span>
+              <h3>Chat Agéntico, Implementation Plan y Telemetría en Vivo</h3>
+              <p>
+                Organiza proyectos y conversaciones en el panel izquierdo, chatea con <code>@archivo</code> y
+                <code>/plan</code> en el centro, y supervisa el plan, el editor multi-pestaña, LSP,
+                checkpoints Git y terminal PTY a la derecha.
+              </p>
+              <ul class="parallax-list">
+                <li>Telemetría en barra superior: RAM de Velorix, VRAM de IA local y % de GPU en vivo.</li>
+                <li>Contador de tokens ahorrados localmente (<code>100.0% local</code>) o modo Hybrid/BYOK.</li>
+                <li>Progreso en vivo por micro-tareas cuando apruebas un plan con <strong>Proceed</strong>.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="parallax-row reverse">
+            <div class="parallax-media" data-apple-media>
+              <img class="parallax-img" src="assets/models-hardware.png" alt="Gestor de Modelos Locales y Hardware con Motor Nativo listo" />
+              <span class="parallax-float-pill" data-float-speed="1.4">Flash Attention + KV q8_0</span>
+            </div>
+            <div class="parallax-copy" data-apple-copy>
+              <span class="tag">02 · Gestor de Modelos &amp; Hardware</span>
+              <h3>Motor Nativo Integrado sin Instalar Ollama</h3>
+              <p>
+                Velorix detecta tu RAM, núcleos de CPU y GPU (CUDA / Metal) y descarga el runtime
+                <code>llama-server</code> óptimo directamente en tu equipo con un solo clic.
+              </p>
+              <ul class="parallax-list">
+                <li>Catálogo GGUF recomendado según tu hardware (1.5B, 3B, 7B, 14B) con verificación SHA-256.</li>
+                <li>Flash Attention, KV Cache cuantizado (<code>q8_0</code> / <code>q4_0</code>) y Speculative Decoding.</li>
+                <li>Fallback instantáneo a cualquier API compatible con OpenAI (BYOK / Cloud).</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="parallax-row">
+            <div class="parallax-media" data-apple-media>
+              <img class="parallax-img" src="assets/project-modal.png" alt="Modal Abrir o Crear Proyecto en Velorix" />
+              <span class="parallax-float-pill" data-float-speed="1.4">Repo Map AST · tree-sitter</span>
+            </div>
+            <div class="parallax-copy" data-apple-copy>
+              <span class="tag">03 · Proyectos &amp; Repo Map AST</span>
+              <h3>Contexto Instantáneo al Abrir Cualquier Carpeta</h3>
+              <p>
+                Vincula cualquier repositorio local (.NET, Rust, TypeScript, Python, Go) y Velorix indexa
+                automáticamente un <strong>Repo Map</strong> con <code>tree-sitter</code> para que el modelo
+                conozca archivos, clases y funciones desde el primer mensaje.
+              </p>
+              <ul class="parallax-list">
+                <li>Aislamiento estricto de rutas dentro del workspace seleccionado.</li>
+                <li>Reglas persistentes por proyecto en <code>VELORIX.md</code> y memoria de soluciones.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="parallax-row reverse">
+            <div class="parallax-media" data-apple-media>
+              <img class="parallax-img" src="assets/command-palette.png" alt="Paleta de Comandos Ctrl+K en Velorix" />
+              <span class="parallax-float-pill" data-float-speed="1.4">Paleta Rápida · Ctrl+K</span>
+            </div>
+            <div class="parallax-copy" data-apple-copy>
+              <span class="tag">04 · Paleta Rápida Ctrl+K</span>
+              <h3>Velocidad Total desde el Teclado</h3>
+              <p>
+                Abre archivos del proyecto, cambia de pestaña, guarda con <code>Ctrl+S</code>, salta a
+                definiciones LSP con <code>F12</code> o crea un checkpoint Git en milisegundos sin despegar
+                las manos del teclado.
+              </p>
+              <ul class="parallax-list">
+                <li>Búsqueda unificada de acciones, vistas, modos y archivos del workspace.</li>
+                <li>Navegación por flechas (<code>↑↓</code>) y ejecución inmediata con <code>Enter</code>.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="vs-ollama" class="section">
+        <div class="section-head">
+          <h2>Velorix Motor Nativo vs. Ollama</h2>
+          <p>Por qué dejamos atrás Ollama y corremos modelos <code>.gguf</code> nativamente dentro de Velorix.</p>
+        </div>
+        <div class="compare-table-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>Capacidad</th>
+                <th>Velorix (Motor Nativo + Rust)</th>
+                <th>Ollama Externo</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Instalación y Dependencias</td>
+                <td><span class="badge-win">Integrado (1 clic)</span> Descarga <code>llama-server</code> directo sin servicios externos ni daemons en segundo plano.</td>
+                <td><span class="badge-muted">Externo</span> Requiere instalar, actualizar y mantener corriendo <code>ollama serve</code> aparte.</td>
+              </tr>
+              <tr>
+                <td>Uso de VRAM y Contexto</td>
+                <td><span class="badge-win">Optimizado</span> Flash Attention + KV Cache <code>q8_0</code>/<code>q4_0</code> + <code>num_ctx</code> dinámico (2048 en charla, 4096–8192 con adjuntos).</td>
+                <td><span class="badge-muted">Estático</span> Suele reservar contexto fijo alto o requerir variables de entorno globales manuales.</td>
+              </tr>
+              <tr>
+                <td>Speculative Decoding</td>
+                <td><span class="badge-win">Soportado</span> Usa un modelo borrador (ej. 1.5B) junto al 7B (<code>--model-draft</code>) para acelerar tokens sin perder calidad.</td>
+                <td><span class="badge-muted">No expuesto</span> No permite configurar modelo borrador externo por API.</td>
+              </tr>
+              <tr>
+                <td>Consultas sin Despertar al LLM</td>
+                <td><span class="badge-win">Zero-LLM Routing</span> Búsquedas de símbolos, archivos y errores conocidos se resuelven directo en Rust + SQLite FTS5.</td>
+                <td><span class="badge-muted">Siempre LLM</span> Cada pregunta despierta al modelo y consume VRAM/tiempo.</td>
+              </tr>
+              <tr>
+                <td>Confiabilidad en Tool Calling</td>
+                <td><span class="badge-win">Determinista</span> Ejecución por micro-tareas secuenciales, fallback automático de escritura y verificación por lenguaje.</td>
+                <td><span class="badge-muted">Propenso a teoría</span> Los modelos 7B suelen devolver bloques de código en texto sin crear archivos reales.</td>
+              </tr>
+              <tr>
+                <td>Seguridad en Terminal</td>
+                <td><span class="badge-win">Guardia + Git</span> Bloquea comandos destructivos incluso en modo <code>Auto</code> y crea checkpoints Git antes de editar.</td>
+                <td><span class="badge-muted">Sin guardia</span> Depende por completo de la app cliente externa.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="beneficios" class="section">
+        <div class="section-head">
+          <h2>¿Por qué usar Velorix?</h2>
+          <p>Diseñado para desarrolladores que exigen privacidad total, velocidad nativa en Rust y control absoluto sobre su código.</p>
+        </div>
+        <div class="benefits-grid">
+          <article class="card">
+            <h3>Inferencia Nativa Sin Dependencias</h3>
+            <p>
+              Instala <code>llama-server</code> (CUDA o CPU) directo desde la app y descarga modelos
+              <code>.gguf</code> con barra de progreso y SHA-256. Incluye <code>num_ctx</code> dinámico
+              (2048–8192), Speculative Decoding y fallback opcional <em>Hybrid</em> / <em>BYOK</em>.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Planes Estructurados + Progreso en Vivo</h3>
+            <p>
+              Usa <code>/plan</code> para generar un <em>Implementation Plan</em> limpio (sin código prematuro)
+              con botón <strong>Proceed</strong>. Al aprobarlo, Velorix ejecuta cada archivo por micro-tareas
+              mostrando un checklist en vivo y verificación automática según el lenguaje.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Memoria Episódica y Reglas Persistentes</h3>
+            <p>
+              Define convenciones por proyecto en <code>VELORIX.md</code>, indexa documentos
+              (<code>.md</code>, <code>.txt</code>, <code>.pdf</code>, URLs) con búsqueda híbrida
+              <strong>BM25 + embeddings</strong> y aprende pares <code>error -&gt; solución</code> exportables a JSONL.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Seguridad Transaccional y Guardia Activa</h3>
+            <p>
+              Checkpoints Git automáticos con <code>GIT_INDEX_FILE</code> temporal antes de editar y
+              una <strong>guardia de comandos destructivos</strong> que frena <code>rm -rf</code>,
+              <code>git reset --hard</code> o <code>DROP TABLE</code> incluso con permisos en modo <strong>Auto</strong>.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section id="capacidades" class="section">
+        <div class="section-head">
+          <h2>Todo lo que incluye Velorix</h2>
+          <p>Cada módulo está construido en Rust nativo para ofrecer baja latencia, bajo consumo de VRAM y flujo tipo IDE profesional.</p>
+        </div>
+        <div class="features-grid">
+          <article class="feature-card">
+            <span class="tag">01 · Editor Pro &amp; Árbol Colapsable</span>
+            <h3>Multi-Pestaña + Syntax Highlighting</h3>
+            <p>
+              Árbol jerárquico colapsable, pestañas con indicador de cambios sin guardar (<code>●</code>),
+              resaltado ligero para <strong>Rust, C#, TS/JS, Python y SQL</strong>, más paleta rápida
+              <code>Ctrl+K</code> para saltar a archivos, modos y acciones.
+            </p>
+          </article>
+          <article class="feature-card">
+            <span class="tag">02 · Cliente LSP Real (stdio)</span>
+            <h3>Diagnósticos, Go to Definition &amp; Hover</h3>
+            <p>
+              Conecta automáticamente con <code>rust-analyzer</code>, <code>typescript-language-server</code>,
+              <code>pyright</code>, <code>csharp-ls</code> y <code>gopls</code> para mostrar errores en vivo,
+              saltar a definiciones con <code>F12</code> y consultar tipos con <code>Ctrl+I</code>.
+            </p>
+          </article>
+          <article class="feature-card">
+            <span class="tag">03 · Repo Map + tree-sitter</span>
+            <h3>Contexto Arquitectónico Instantáneo</h3>
+            <p>
+              Al abrir o cambiar de proyecto, Velorix genera un <strong>Repo Map</strong> compacto con
+              <code>tree-sitter</code> respetando el presupuesto de contexto para que el agente conozca
+              tus archivos y símbolos desde el primer mensaje.
+            </p>
+          </article>
+          <article class="feature-card">
+            <span class="tag">04 · Chat, Diagramas &amp; Adjuntos</span>
+            <h3>Streaming, Mermaid &amp; @menciones</h3>
+            <p>
+              Respuestas token-a-token en Markdown, renderizado de diagramas <strong>Mermaid</strong>
+              (arquitectura, secuencia, ERD, estados, flujo), adjuntos de archivos locales y lectura de URLs.
+            </p>
+          </article>
+          <article class="feature-card">
+            <span class="tag">05 · Routing Zero-LLM &amp; RAG</span>
+            <h3>Consultas Rápidas sin Despertar al LLM</h3>
+            <p>
+              Resuelve búsquedas de símbolos, archivos y soluciones aprendidas desde SQLite FTS5 al instante,
+              reservando el modelo 7B únicamente para generación y refactorización compleja.
+            </p>
+          </article>
+          <article class="feature-card">
+            <span class="tag">06 · Terminal PTY &amp; Monitor</span>
+            <h3>Terminal Real + Telemetría CPU/RAM/VRAM</h3>
+            <p>
+              Terminal integrada con <code>portable-pty</code> para compilar e instalar dependencias en cualquier
+              lenguaje, acompañada del monitor en vivo de hardware y ahorro acumulado de tokens.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section id="arquitectura" class="section">
+        <div class="section-head">
+          <h2>Arquitectura Modular en Rust</h2>
+          <p>Motor desacoplado (<code>velorix-core</code>) + aplicación de escritorio ligera (<code>velorix-app</code> / Tauri v2).</p>
+        </div>
+        <div class="arch-box">
+          <div class="arch-item"><code>agent/</code><span>Orquestador por micro-tareas, streaming de eventos, router zero-LLM y /plan</span></div>
+          <div class="arch-item"><code>llm/</code><span>Motor nativo llama-server, hardware_probe, model_manager GGUF y HybridLlmRouter</span></div>
+          <div class="arch-item"><code>lsp/</code><span>Cliente LSP stdio JSON-RPC (publishDiagnostics, definition, hover)</span></div>
+          <div class="arch-item"><code>tools/</code><span>repo_map, tree-sitter symbols, apply_patch, get_diagnostics y guardia destructiva</span></div>
+          <div class="arch-item"><code>knowledge/ &amp; memory/</code><span>SQLite + FTS5 BM25 para docs e historial error → solución</span></div>
+          <div class="arch-item"><code>git_checkpoint/ &amp; web/</code><span>Snapshots sin ensuciar índice, rollback en 1 clic y scraping limpio</span></div>
+        </div>
+      </section>
+
+      <section id="inicio" class="section cta-section">
+        <h2>Descarga y empieza a usar Velorix en Windows</h2>
+        <p>Descarga el instalador directo (incluye Motor Nativo en 1 clic) o revisa todas las versiones en GitHub Releases.</p>
+        <div class="hero-actions" style="margin-top: 20px; margin-bottom: 18px;">
+          <a href="https://github.com/EdwinAbreu47/Velorix-Releases/releases/latest/download/Velorix_0.1.0_x64-setup.exe" class="btn-primary">Descargar Setup (.exe)</a>
+          <a href="https://github.com/EdwinAbreu47/Velorix-Releases/releases/latest/download/Velorix_0.1.0_x64_en-US.msi" class="btn-secondary">Descargar Paquete (.msi)</a>
+          <a href="https://github.com/EdwinAbreu47/Velorix-Releases/releases" class="btn-secondary" target="_blank" rel="noopener">Ver Releases</a>
+        </div>
+        <div class="code-box">
+          <code># 1. Instala Velorix_0.1.0_x64-setup.exe</code>
+          <code># 2. Abre Velorix -> pulsa "Instalar Motor Nativo" (llama-server)</code>
+          <code># 3. Descarga tu modelo .gguf (ej. Qwen 2.5 Coder 7B) y abre tu proyecto</code>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Velorix — Local-First AI Code Agent · Construido con Rust &amp; Tauri v2</span>
+    </footer>
+
+    <script>
+      (function () {
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+        const heroDevice = document.getElementById("hero-device");
+        const mediaCards = Array.from(document.querySelectorAll("[data-apple-media]"));
+        const copyBlocks = Array.from(document.querySelectorAll("[data-apple-copy]"));
+        const floatPills = Array.from(document.querySelectorAll("[data-float-speed]"));
+
+        const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+        let ticking = false;
+
+        function updateAppleParallax() {
+          const vh = window.innerHeight || 800;
+          const scrollY = window.scrollY || 0;
+
+          if (heroDevice) {
+            const p = clamp(scrollY / 420, 0, 1);
+            const rotX = (1 - p) * 11;
+            const scale = 0.94 + p * 0.06;
+            const ty = -p * 18;
+            heroDevice.style.transform = `translate3d(0, ${ty.toFixed(1)}px, 0) rotateX(${rotX.toFixed(2)}deg) scale(${scale.toFixed(4)})`;
+          }
+
+          for (const card of mediaCards) {
+            const rect = card.getBoundingClientRect();
+            const center = rect.top + rect.height / 2;
+            const norm = clamp((center - vh / 2) / (vh * 0.75), -1, 1);
+            const absN = Math.abs(norm);
+            const scale = 1 - absN * 0.075;
+            const rotX = norm * -6.5;
+            const ty = norm * -26;
+            const opacity = 1 - absN * 0.28;
+            card.style.transform = `translate3d(0, ${ty.toFixed(1)}px, 0) rotateX(${rotX.toFixed(2)}deg) scale(${scale.toFixed(4)})`;
+            card.style.opacity = opacity.toFixed(3);
+
+            const img = card.querySelector(".parallax-img");
+            if (img) {
+              const imgShift = norm * 16;
+              img.style.transform = `translate3d(0, ${imgShift.toFixed(1)}px, 0) scale(1.06)`;
+            }
+          }
+
+          for (const copy of copyBlocks) {
+            const rect = copy.getBoundingClientRect();
+            const center = rect.top + rect.height / 2;
+            const norm = clamp((center - vh / 2) / (vh * 0.8), -1, 1);
+            const ty = norm * 22;
+            const opacity = 1 - Math.abs(norm) * 0.35;
+            copy.style.transform = `translate3d(0, ${ty.toFixed(1)}px, 0)`;
+            copy.style.opacity = opacity.toFixed(3);
+          }
+
+          for (const pill of floatPills) {
+            const rect = pill.parentElement.getBoundingClientRect();
+            const norm = clamp((rect.top + rect.height / 2 - vh / 2) / (vh * 0.75), -1, 1);
+            const speed = parseFloat(pill.getAttribute("data-float-speed") || "1.2");
+            const shift = norm * -24 * speed;
+            pill.style.transform = `translate3d(0, ${shift.toFixed(1)}px, 0)`;
+          }
+
+          ticking = false;
+        }
+
+        window.addEventListener(
+          "scroll",
+          () => {
+            if (!ticking) {
+              window.requestAnimationFrame(updateAppleParallax);
+              ticking = true;
+            }
+          },
+          { passive: true }
+        );
+        updateAppleParallax();
+      })();
+    </script>
+  </body>
+</html>
